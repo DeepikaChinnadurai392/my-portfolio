@@ -220,7 +220,7 @@ document.getElementById('form').addEventListener('submit', async e => {
 
 // ===== AI chatbot =====
 // Local backend for testing. Use your Render URL when you deploy
-const CHAT_API = 'http://127.0.0.1:5000/chat'; // change to your deployed backend URL (ending in /chat) before publishing online
+const CHAT_API = 'https://deepika-portfolio-api.onrender.com/chat'; // change to your deployed backend URL (ending in /chat) before publishing online
 
 const chatLog = document.getElementById('chatLog');
 const chatInput = document.getElementById('chatInput');
