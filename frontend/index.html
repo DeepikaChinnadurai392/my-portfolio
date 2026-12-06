@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Deepika C">
+<meta name="description" content="Deepika C - MCA Graduate, Full Stack Developer and AI/ML Enthusiast.">
+<title>Deepika C | Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="modern.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="loader"><span>Loading portfolio...</span></div>
+<script>setTimeout(function(){var l=document.getElementById("loader");if(l)l.style.display="none"},3000)</script>
+
+<header class="nav" id="nav">
+  <a href="#home" class="logo">&lt; DC /&gt;</a>
+  <nav id="links">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certificates">Certificates</a>
+    <a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn small">Let's Talk</a>
+  <button id="menu" aria-label="Menu">☰</button>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-text">
+    <span class="badge"><i></i> Available for opportunities</span>
+    <p class="hello">Hello, I'm</p>
+    <h1>Deepika C.</h1>
+    <h2 class="role">&lt; <span id="typed"></span> /&gt;</h2>
+    <p class="lead">MCA Graduate and Full Stack Developer passionate about building responsive web applications, intelligent systems and modern digital experiences that solve real-world problems.</p>
+    <div class="chips"><span>React</span><span>Java</span><span>Python</span><span>MySQL</span></div>
+    <div class="cta">
+      <a href="#projects" class="btn">View My Work</a>
+      <a href="#contact" class="btn ghost">Let's Connect</a>
+      <a href="resume.pdf" class="btn ghost" download>Resume</a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/DeepikaChinnadurai392" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/deepika-c-91983b311/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:cdeepikad08@gmail.com">Email</a>
+    </div>
+  </div>
+  <aside class="bot" id="chatbot-slot" aria-label="Ask Deepika's AI assistant">
+    <div class="bot-photo"><span class="ph">DC</span><img src="deepikaimg.jpeg" alt="Deepika C" onerror="this.remove()"><div class="cap"><b>Deepika C</b><small>Full Stack Developer · AI/ML</small></div></div>
+    <div class="bot-chat">
+      <div class="bot-head"><span class="av">✦</span><div><b>Deepika's AI Assistant</b><small><i></i> Online</small></div><button type="button" id="botClose" aria-label="Close chat">✕</button></div>
+      <div class="bot-body" id="chatLog" aria-live="polite"></div>
+      <div class="sug">
+        <button type="button" data-q="Skills">Skills</button><button type="button" data-q="Projects">Projects</button>
+        <button type="button" data-q="Experience">Experience</button><button type="button" data-q="Education">Education</button>
+        <button type="button" data-q="Certificates">Certificates</button><button type="button" data-q="Why should we hire you?">Why hire me</button>
+        <button type="button" data-q="Contact">Contact</button><button type="button" data-q="Resume">Resume</button>
+      </div>
+    </div>
+    <form class="bot-input" id="chatForm">
+      <span class="spark">✦</span>
+      <input id="chatInput" placeholder="Ask about Deepika AI..." autocomplete="off" aria-label="Ask about Deepika">
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </aside>
+</section>
+
+<section id="about" class="sec">
+  <p class="eyebrow">01 · Get to know me</p>
+  <h2 class="title">About Me</h2>
+  <div class="about">
+    <div class="photo"><img src="deepikaimg.jpeg" alt="Deepika C - Full Stack Developer" onerror="this.style.display='none'"><span class="tag"><b>2025</b> MCA Graduate</span></div>
+    <div>
+      <p>I'm a passionate <strong>Full Stack Developer</strong> and <strong>AI/ML enthusiast</strong> who loves turning ideas into useful digital products.</p>
+      <p>I enjoy creating responsive interfaces, developing backend systems and connecting everything together into complete applications.</p>
+      <p>My goal is to continuously improve my technical skills while building real-world projects that solve meaningful problems.</p>
+      <div class="stats">
+        <div><b data-n="8">0</b>+<small>Projects</small></div>
+        <div><b data-n="3">0</b>+<small>Months Internship</small></div>
+        <div><b data-n="10">0</b>+<small>Technologies</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sec">
+  <p class="eyebrow">02 · My expertise</p>
+  <h2 class="title">Technical Skills</h2>
+  <p class="sub">Technologies and tools I use to bring ideas to life.</p>
+  <div class="grid skills" id="skillGrid"></div>
+</section>
+
+<section id="projects" class="sec">
+  <p class="eyebrow">03 · My work</p>
+  <h2 class="title">Featured Projects</h2>
+  <p class="sub">A selection of applications and websites built across frontend development, full-stack engineering, databases, and artificial intelligence.</p>
+  <div class="grid projects" id="projectGrid"></div>
+</section>
+
+<section id="experience" class="sec">
+  <p class="eyebrow">04 · My journey</p>
+  <h2 class="title">Experience &amp; Internship</h2>
+  <div class="exp-list" id="expList"></div>
+</section>
+
+<section id="certificates" class="sec">
+  <p class="eyebrow">05 · My credentials</p>
+  <h2 class="title">Certificates</h2>
+  <p class="sub">Certifications and training that back up my skills. Click a certificate to view it full size.</p>
+  <div class="carousel" id="certCarousel"><div class="track" id="certGrid"></div></div>
+  <div class="car-ui"><button type="button" id="certPrev" aria-label="Previous certificate">←</button><div class="dots" id="certDots"></div><button type="button" id="certNext" aria-label="Next certificate">→</button></div>
+</section>
+
+<section id="education" class="sec">
+  <p class="eyebrow">06 · My academic journey</p>
+  <h2 class="title">Education Background</h2>
+  <div class="timeline" id="eduList"></div>
+  <div class="next">
+    <p class="eyebrow">What's next?</p>
+    <h2>Building the Future One Project at a Time.</h2>
+    <p>I'm looking for an opportunity where I can contribute, learn from experienced developers and grow into a strong software engineer.</p>
+    <a href="#contact" class="btn">Let's Work Together</a>
+  </div>
+</section>
+
+<section id="contact" class="sec">
+  <p class="eyebrow">07 · Get in touch</p>
+  <h2 class="title">Let's Build Something Amazing</h2>
+  <p class="sub">Have an opportunity, project or idea? I'd love to hear from you.</p>
+  <div class="contact">
+    <div class="cards">
+      <a href="mailto:cdeepikad08@gmail.com"><small>Email</small><b>cdeepikad08@gmail.com</b></a>
+      <a href="https://www.linkedin.com/in/deepika-c-91983b311/" target="_blank" rel="noopener"><small>LinkedIn</small><b>Connect with me</b></a>
+      <a href="https://github.com/DeepikaChinnadurai392" target="_blank" rel="noopener"><small>GitHub</small><b>View my repositories</b></a>
+    </div>
+    <form id="form">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <input name="name" placeholder="Name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="subject" placeholder="Subject" required>
+      <textarea name="message" rows="5" placeholder="Message" required></textarea>
+      <button class="btn" type="submit">Send Message</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="#home" class="logo">&lt; DC /&gt;</a>
+  <p>Designed &amp; Built by Deepika C</p>
+  <div class="social"><a href="https://github.com/DeepikaChinnadurai392" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/deepika-c-91983b311/" target="_blank" rel="noopener">LinkedIn</a></div>
+  <small>© 2026 Deepika C. All Rights Reserved.</small>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

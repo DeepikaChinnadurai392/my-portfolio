@@ -1,0 +1,100 @@
+/* ===== Modern theme layer =====
+   To go back to the old look, delete the <link> to modern.css in index.html.
+   Try other palettes by opening the site with ?theme=teal or ?theme=rose */
+:root{--bg:#0a0f1c;--bg2:#101729;--coal:#12151d;--line:rgba(255,255,255,.09);--text:#e8ecf7;--muted:#9aa6c0;--a:#6d7cff;--b:#22d3ee;--hi:#fbbf24;--glow:109,124,255;--grad:linear-gradient(120deg,var(--a),var(--b));--r:20px}
+html[data-theme=teal]{--bg:#08121a;--bg2:#0e1a24;--coal:#101820;--a:#14b8a6;--b:#60a5fa;--hi:#f59e0b;--glow:20,184,166}
+html[data-theme=rose]{--bg:#0d0b1a;--bg2:#15122a;--coal:#17141f;--a:#8b5cf6;--b:#f472b6;--hi:#fb923c;--glow:139,92,246}
+
+body{background:var(--bg);font-family:Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 12% 8%,rgba(var(--glow),.22),transparent 70%),radial-gradient(45% 40% at 92% 18%,rgba(34,211,238,.13),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(var(--glow),.12),transparent 70%),linear-gradient(180deg,var(--bg),var(--coal) 55%,var(--bg))}
+#home,#about,#skills,#projects,#experience,#certificates,#education,#contact,footer{background:none}
+footer{border-top:1px solid var(--line)}
+h1,h2,h3,.title,.logo{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60}
+
+/* floating glass navigation */
+.nav{left:50%;right:auto;transform:translateX(-50%);top:14px;width:min(1120px,calc(100% - 28px));padding:10px 14px 10px 22px;border-radius:999px;background:rgba(15,21,38,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line)}
+.nav.solid{background:rgba(15,21,38,.8);border-bottom:1px solid var(--line)}
+.nav nav a.on{color:var(--text);text-shadow:0 0 18px rgba(var(--glow),.9)}
+
+/* hero */
+#home{position:relative}
+#home::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 35%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 35%,#000 20%,transparent 75%)}
+h1{font-size:clamp(3.2rem,9vw,6.2rem);letter-spacing:-.04em;line-height:1}
+.badge i{background:var(--hi);box-shadow:0 0 0 0 var(--hi)}
+.btn{box-shadow:0 10px 30px -10px rgba(var(--glow),.7)}
+.btn:hover{box-shadow:0 14px 36px -8px rgba(var(--glow),.85)}
+.btn.ghost{background:rgba(255,255,255,.04);box-shadow:none;backdrop-filter:blur(8px)}
+
+/* section headings */
+.eyebrow{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-size:.74rem}
+.title{font-size:clamp(2.1rem,4.5vw,3.3rem);line-height:1.1;margin:14px 0 12px}
+.sub{font-size:1.05rem}
+.stats div{font-family:'Space Grotesk',sans-serif}
+
+/* glass cards */
+.skill-card,.project,.card,.exp,.cards a,.next,.bot{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .35s,border-color .35s,box-shadow .35s}
+.skill-card:hover,.project:hover,.card:hover,.cards a:hover{transform:translateY(-6px);border-color:rgba(var(--glow),.55);box-shadow:0 26px 60px -28px rgba(var(--glow),.55)}
+.bot{position:relative;box-shadow:0 40px 90px -40px rgba(var(--glow),.6);animation:none}
+.bot::before{content:"";position:absolute;inset:0;border-radius:var(--r);padding:1px;background:linear-gradient(135deg,var(--a),transparent 40%,var(--b));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:3}
+.bot-head,.bot-input{background:rgba(255,255,255,.04)}
+.tiles li{background:rgba(255,255,255,.04)}
+.tiles li:hover{border-color:rgba(var(--glow),.6);background:rgba(var(--glow),.12)}
+.chips span{background:rgba(255,255,255,.05)}
+.feat{background:var(--hi);color:#1a1200;font-weight:700}
+.skill-card .ico{background:rgba(var(--glow),.16)}
+.theory span{background:rgba(var(--glow),.14);border-color:rgba(var(--glow),.4)}
+
+@media(max-width:860px){
+  .nav{top:10px;width:calc(100% - 20px);padding:8px 8px 8px 16px}
+  .nav nav{margin-top:10px;border:1px solid var(--line);border-radius:18px;background:rgba(12,18,32,.96)}
+}
+
+/* ===== Skills: one category per row, stacked (1 below 2 below 3) ===== */
+.skills{grid-template-columns:1fr;gap:18px}
+.skill-card{display:grid;grid-template-columns:260px 1fr;grid-template-areas:"ico tiles" "title tiles" "desc tiles";column-gap:36px;align-content:center;padding:28px 30px}
+.skill-card .ico{grid-area:ico;margin-bottom:12px}
+.skill-card h3{grid-area:title}
+.skill-card p{grid-area:desc}
+.skill-card .tiles{grid-area:tiles;margin-top:0;align-self:center}
+@media(max-width:760px){
+  .skill-card{display:block;padding:22px}
+  .skill-card .tiles{margin-top:16px}
+}
+
+/* ===== Every section gets the same modern background as the home page ===== */
+.sec{position:relative}
+.sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 15%,transparent 75%)}
+.sec::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 8% 30%,rgba(var(--glow),.16),transparent 70%)}
+.sec:nth-of-type(even)::after{background:radial-gradient(40% 50% at 92% 35%,rgba(34,211,238,.12),transparent 70%)}
+footer{position:relative}
+
+/* ===== Certificates carousel ===== */
+.carousel{overflow:hidden;padding:16px 0;margin:-16px 0}
+.track{display:flex;gap:20px;will-change:transform}
+.track>*{flex:0 0 calc((100% - (var(--pv,3) - 1) * 20px) / var(--pv,3));min-width:0}
+.car-ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.car-ui>button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;font-size:1.1rem;transition:.2s}
+.car-ui>button:hover{border-color:rgba(var(--glow),.7);background:rgba(var(--glow),.18)}
+.dots{display:flex;gap:8px;align-items:center}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:.3s}
+.dots button.on{width:26px;border-radius:999px;background:var(--grad)}
+
+/* ===== Education score chips ===== */
+.chips .score{border-color:var(--hi);color:var(--hi)}
+
+/* ===== Projects: every card and screenshot the same size ===== */
+.projects{align-items:stretch}
+.project .thumb{aspect-ratio:16/9;height:auto;min-height:0}
+.project .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* ===== Projects: one per row, details on the left half, screenshot on the right half ===== */
+.projects{grid-template-columns:1fr;gap:28px}
+.project{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.project .body{order:1;padding:32px 34px}
+.project .thumb{order:2;aspect-ratio:16/10;height:auto;min-height:0;margin:28px 28px 28px 0;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -30px rgba(var(--glow),.55)}
+@media(max-width:860px){
+  .project{display:flex;flex-direction:column;align-items:stretch}
+  .project .thumb{order:-1;margin:16px 16px 0}
+  .project .body{order:1;padding:22px}
+}
